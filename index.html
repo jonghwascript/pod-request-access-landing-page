@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/favicon-32x32.png"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Frontend Mentor | Pod request access landing page</title>
+    <link
+      rel="stylesheet"
+      href="index.css"
+    />
+  </head>
+  <body>
+    <header class="c-header">
+      <div class="c-header__wrapper">
+        <img class="c-header__logo"
+          src="./assets/desktop/logo.svg"
+          alt="Pod"
+        />
+      </div>
+    </header>
+    <main class="c-main">
+      <section class="c-main__text">
+        <h1 class="c-main__title">Publish your podcasts <span>everywhere.</span></h1>
+        <p class="c-main__description">
+          Upload your audio to Pod with a single click. We’ll then distribute
+          your podcast to Spotify, Apple Podcasts, Google Podcasts, Pocket Casts
+          and more!
+        </p>
+      </section>
+      <ul class="c-banner">
+        <li class="c-banner__item">
+          <img
+            class="c-banner__icon c-banner__icon--spotify"
+            src="./assets/desktop/spotify.svg"
+            alt="Spotify"
+          />
+        </li>
+        <li class="c-banner__item">
+          <img
+            class="c-banner__icon c-banner__icon--apple"
+            src="./assets/desktop/apple-podcast.svg"
+            alt="Apple Podcasts"
+          />
+        </li>
+        <li class="c-banner__item">
+          <img
+            class="c-banner__icon c-banner__icon--google"
+            src="./assets/desktop/google-podcasts.svg"
+            alt="Google Podcasts"
+          />
+        </li>
+        <li class="c-banner__item">
+          <img
+            class="c-banner__icon c-banner__icon--pocket"
+            src="./assets/desktop/pocket-casts.svg"
+            alt="Pocket Casts"
+          />
+        </li>
+      </ul>
+      <form class="c-form">
+        <label
+          class="sr-only"
+          for="email"
+          >Email address</label
+        >
+        <input
+          type="email"
+          id="email"
+          name="email"
+          class="c-form__email"
+          placeholder="Email address"
+        />
+        <button
+          type="submit"
+          class="c-form__request"
+        >
+          Request access
+        </button>
+      </form>
+    </main>
+  </body>
+</html>
