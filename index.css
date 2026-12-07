@@ -88,3 +88,122 @@ button {
   white-space: nowrap;
   border-width: 0;
 }
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-family);
+  background-color: var(--color-blue-950);
+}
+
+.c-header {
+  width: min(100%, 375px);
+  margin-block-start: 36px;
+  padding-inline: 36px;
+}
+
+.c-header__wrapper {
+  margin-block-start: 110.5px;
+}
+
+.c-header__logo {
+  margin-inline: auto;
+}
+
+.c-main {
+  margin-block-start: var(--spacing-700);
+  padding-inline: 36px;
+}
+
+.c-main__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+}
+
+.c-main__title {
+  font-size: 32px;
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-preset-1);
+  color: var(--color-green);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.c-main__title span {
+  display: block;
+  color: var(--color-white);
+}
+
+.c-main__description {
+  font-size: 14px;
+  font-weight: var(--font-weight-light);
+  line-height: 1.5;
+  color: var(--color-blue-300);
+  text-align: center;
+}
+
+.c-banner {
+  margin-block-start: 40px;
+  display: flex;
+  align-items: center;
+  gap: 17.74px;
+}
+
+.c-banner > li {
+}
+
+.c-banner__icon--spotify {
+  width: 56px;
+  height: auto;
+}
+
+.c-banner__icon--apple {
+  width: 45px;
+  height: auto;
+}
+
+.c-banner__icon--google {
+  width: 73px;
+  height: auto;
+}
+
+.c-banner__icon--pocket {
+  width: 76px;
+  height: auto;
+}
+
+.c-form {
+  margin-block-start: 40px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.c-form__email,
+.c-form__request {
+  width: 100%;
+  height: 44px;
+  border-radius: 999px;
+  border: 0;
+}
+
+.c-form__email{
+  padding-inline-start: 32px;
+  background-color: var(--color-blue-900);
+}
+
+.c-form__email::placeholder{
+  color: var(--color-white);
+  font-size: 14px;
+  font-weight: var(--font-weight-bold);
+  line-height: 2;
+}
+
+.c-form__request{
+  font-size: 14px;
+  font-weight: var(--font-weight-bold);
+  line-height: 2;
+  color: var(--color-blue-950);
+  background-color: var(--color-green);
+}
