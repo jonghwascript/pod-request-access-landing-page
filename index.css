@@ -95,6 +95,21 @@ body {
   background-color: var(--color-blue-950);
 }
 
+.c-picture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.c-picture__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.1;
+  background-color: var(--color-white);
+}
+
 .c-header {
   width: min(100%, 375px);
   margin-block-start: 36px;
@@ -252,19 +267,19 @@ body {
   border: 0;
 }
 
-.c-form__email{
+.c-form__email {
   padding-inline-start: 32px;
   background-color: var(--color-blue-900);
 }
 
-.c-form__email::placeholder{
+.c-form__email::placeholder {
   color: var(--color-white);
   font-size: 14px;
   font-weight: var(--font-weight-bold);
   line-height: 2;
 }
 
-.c-form__request{
+.c-form__request {
   font-size: 14px;
   font-weight: var(--font-weight-bold);
   line-height: 2;

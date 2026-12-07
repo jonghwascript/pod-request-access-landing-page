@@ -34,15 +34,33 @@
   <body>
     <header class="c-header">
       <div class="c-header__wrapper">
-        <img class="c-header__logo"
+        <img
+          class="c-header__logo"
           src="./assets/desktop/logo.svg"
           alt="Pod"
         />
       </div>
     </header>
+    <picture class="c-picture">
+      <source
+        media="(min-width: 1024px)"
+        srcset="./assets/desktop/image-host.jpg"
+      />
+      <source
+        media="(min-width: 768px)"
+        srcset="./assets/tablet/image-host.jpg"
+      />
+      <img
+        class="c-picture__image"
+        src="./assets/mobile/image-host.jpg"
+        alt=""
+      />
+    </picture>
     <main class="c-main">
       <section class="c-main__text">
-        <h1 class="c-main__title">Publish your podcasts <span>everywhere.</span></h1>
+        <h1 class="c-main__title">
+          Publish your podcasts <span>everywhere.</span>
+        </h1>
         <p class="c-main__description">
           Upload your audio to Pod with a single click. We’ll then distribute
           your podcast to Spotify, Apple Podcasts, Google Podcasts, Pocket Casts
