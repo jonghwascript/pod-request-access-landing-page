@@ -49,36 +49,76 @@
           and more!
         </p>
       </section>
-      <ul class="c-banner">
-        <li class="c-banner__item">
-          <img
-            class="c-banner__icon c-banner__icon--spotify"
-            src="./assets/desktop/spotify.svg"
-            alt="Spotify"
-          />
-        </li>
-        <li class="c-banner__item">
-          <img
-            class="c-banner__icon c-banner__icon--apple"
-            src="./assets/desktop/apple-podcast.svg"
-            alt="Apple Podcasts"
-          />
-        </li>
-        <li class="c-banner__item">
-          <img
-            class="c-banner__icon c-banner__icon--google"
-            src="./assets/desktop/google-podcasts.svg"
-            alt="Google Podcasts"
-          />
-        </li>
-        <li class="c-banner__item">
-          <img
-            class="c-banner__icon c-banner__icon--pocket"
-            src="./assets/desktop/pocket-casts.svg"
-            alt="Pocket Casts"
-          />
-        </li>
-      </ul>
+      <!-- 창문: 밖으로 나간 로고는 잘라서 숨김 -->
+      <div class="c-banner">
+        <!-- 기차: 같은 목록 2세트를 이어 붙여 왼쪽으로 이동 -->
+        <div class="c-banner__track">
+          <ul class="c-banner__list">
+            <li class="c-banner__item">
+              <img
+                class="c-banner__icon c-banner__icon--spotify"
+                src="./assets/desktop/spotify.svg"
+                alt="Spotify"
+              />
+            </li>
+            <li class="c-banner__item">
+              <img
+                class="c-banner__icon c-banner__icon--apple"
+                src="./assets/desktop/apple-podcast.svg"
+                alt="Apple Podcasts"
+              />
+            </li>
+            <li class="c-banner__item">
+              <img
+                class="c-banner__icon c-banner__icon--google"
+                src="./assets/desktop/google-podcasts.svg"
+                alt="Google Podcasts"
+              />
+            </li>
+            <li class="c-banner__item">
+              <img
+                class="c-banner__icon c-banner__icon--pocket"
+                src="./assets/desktop/pocket-casts.svg"
+                alt="Pocket Casts"
+              />
+            </li>
+          </ul>
+          <!-- 이음새용 복사본: 스크린 리더가 두 번 읽지 않도록 숨김 -->
+          <ul
+            class="c-banner__list"
+            aria-hidden="true"
+          >
+            <li class="c-banner__item">
+              <img
+                class="c-banner__icon c-banner__icon--spotify"
+                src="./assets/desktop/spotify.svg"
+                alt=""
+              />
+            </li>
+            <li class="c-banner__item">
+              <img
+                class="c-banner__icon c-banner__icon--apple"
+                src="./assets/desktop/apple-podcast.svg"
+                alt=""
+              />
+            </li>
+            <li class="c-banner__item">
+              <img
+                class="c-banner__icon c-banner__icon--google"
+                src="./assets/desktop/google-podcasts.svg"
+                alt=""
+              />
+            </li>
+            <li class="c-banner__item">
+              <img
+                class="c-banner__icon c-banner__icon--pocket"
+                src="./assets/desktop/pocket-casts.svg"
+                alt=""
+              />
+            </li>
+          </ul>
+        </div>
+      </div>
       <form class="c-form">
         <label
           class="sr-only"
