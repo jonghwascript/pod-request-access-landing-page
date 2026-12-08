@@ -36,28 +36,36 @@
       <div class="c-header__wrapper">
         <img
           class="c-header__logo"
+          width="135"
+          height="56"
           src="./assets/desktop/logo.svg"
           alt="Pod"
         />
       </div>
     </header>
-    <picture class="c-picture">
-      <source
-        media="(min-width: 1024px)"
-        srcset="./assets/desktop/image-host.jpg"
-      />
-      <source
-        media="(min-width: 768px)"
-        srcset="./assets/tablet/image-host.jpg"
-      />
-      <img
-        class="c-picture__image"
-        src="./assets/mobile/image-host.jpg"
-        alt=""
-      />
-    </picture>
     <main class="c-main">
-      <section class="c-main__text">
+      <picture class="c-picture">
+        <source
+          width="888"
+          height="640"
+          media="(min-width: 1024px)"
+          srcset="./assets/desktop/image-host.jpg"
+        />
+        <source
+          width="491"
+          height="767"        
+          media="(min-width: 768px)"
+          srcset="./assets/tablet/image-host.jpg"
+        />
+        <img
+          class="c-picture__image"
+          width="375"
+          height="667"
+          src="./assets/mobile/image-host.jpg"
+          alt=""
+        />
+      </picture>
+      <div class="c-main__text">
         <h1 class="c-main__title">
           Publish your podcasts <span>everywhere.</span>
         </h1>
@@ -66,12 +74,12 @@
           your podcast to Spotify, Apple Podcasts, Google Podcasts, Pocket Casts
           and more!
         </p>
-      </section>
+      </div>
       <!-- 창문: 밖으로 나간 로고는 잘라서 숨김 -->
       <div class="c-banner">
         <!-- 기차: 같은 목록 2세트를 이어 붙여 왼쪽으로 이동 -->
         <div class="c-banner__track">
-          <ul class="c-banner__list">
+          <ul class="c-banner__list" role="list">
             <li class="c-banner__item">
               <img
                 class="c-banner__icon c-banner__icon--spotify"
@@ -137,7 +145,7 @@
           </ul>
         </div>
       </div>
-      <form class="c-form">
+      <form class="c-form" novalidate>
         <label
           class="u-sr-only"
           for="email"
@@ -149,7 +157,10 @@
           name="email"
           class="c-form__email"
           placeholder="Email address"
+          autocomplete="email"
+          aria-describedby="email-error"
         />
+        <p id="email-error" class="c-form__error"></p>
         <button
           type="submit"
           class="c-form__request"
