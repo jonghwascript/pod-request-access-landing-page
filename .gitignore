@@ -16,3 +16,4 @@
 .prettierignore
 preview.jpg
 README-template.md
+doc/*
