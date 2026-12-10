@@ -95,8 +95,14 @@ body {
   background-color: var(--color-blue-950);
 }
 
+.c-main {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
 .c-picture {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
@@ -161,8 +167,6 @@ body {
 .c-banner {
   --banner-gap: 17.74px;
   --banner-duration: 12s;
-
-  margin-block-start: 40px;
   overflow: hidden;
   mask-image: linear-gradient(
     to right,
@@ -252,7 +256,6 @@ body {
 }
 
 .c-form {
-  margin-block-start: 40px;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -285,4 +288,105 @@ body {
   line-height: 2;
   color: var(--color-blue-950);
   background-color: var(--color-green);
+}
+
+@media (min-width: 48em) {
+  .c-header {
+    width: min(100%, 264px);
+    padding-inline-end: 0;
+    margin-block-start: 0;
+  }
+
+  .c-header__wrapper {
+    margin-block-start: 156px;
+  }
+
+  .c-header__logo {
+    margin-inline: 0;
+  }
+
+  .c-main {
+    width: min(100%, 592px);
+    margin-block-start: 104px;
+    padding-block-start: 88px;
+    background-color: var(--color-blue-950);
+  }
+
+  .c-main__title,
+  .c-main__description {
+    text-align: left;
+  }
+
+  .c-main__text {
+    gap: var(--spacing-400);
+  }
+
+  .c-main__title {
+    font-size: 48px;
+  }
+
+  .c-main__description {
+    font-size: 18px;
+  }
+
+  .c-banner {
+    width: 548px;
+    height: 53px;
+    padding-block-start: 24px;
+    order: 1;
+  }
+
+  .c-form {
+    width: 448px;
+    position: relative;
+    gap: 0;
+  }
+
+  .c-form__email {
+    width: 448px;
+    height: 52px;
+  }
+
+  .c-form__request {
+    position: absolute;
+    width: 172px;
+    height: 44px;
+    top: 50%;
+    right: 4px;
+    transform: translateY(-50%);
+  }
+
+  .c-banner__icon--spotify {
+    width: 96px;
+    height: auto;
+  }
+
+  .c-banner__icon--apple {
+    width: 78px;
+    height: auto;
+  }
+
+  .c-banner__icon--google {
+    width: 125px;
+    height: auto;
+  }
+
+  .c-banner__icon--pocket {
+    width: 129px;
+    height: auto;
+  }
+
+  .c-picture {
+    inset: initial;
+    top: 0;
+    right: 0;
+  }
+
+  .c-picture__image {
+    width: 460px;
+    height: 868px;
+    object-fit: cover;
+    object-position: left;
+    opacity: 1;
+  }
 }
