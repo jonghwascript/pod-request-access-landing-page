@@ -1,22 +1,27 @@
-# Frontend Mentor - Pod request access landing page
+# Frontend Mentor - Pod request access landing page solution
 
-![Design preview for the Pod request access landing page coding challenge](./preview.jpg)
+This is a solution to the [Pod request access landing page challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/pod-request-access-landing-page-eyTmdkLSG). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for purchasing this premium Frontend Mentor coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [What I learned](#what-i-learned)
+  - [Continued development](#continued-development)
+  - [Useful resources](#useful-resources)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
+- [Acknowledgments](#acknowledgments)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects. These premium challenges are perfect portfolio pieces, so please feel free to use what you create in your portfolio to show others.
+## Overview
 
-**To do this challenge, you need a basic understanding of HTML, CSS, and JavaScript.**
+### The challenge
 
-## The challenge
-
-Your challenge is to build out this early access landing page and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to:
+Users should be able to:
 
 - View the optimal layout depending on their device's screen size
 - See hover states for interactive elements
@@ -24,81 +29,138 @@ Your users should be able to:
   - The `Email address` field is empty should show "Oops! Please add your email"
   - The email is not formatted correctly should show "Oops! Please check your email"
 
-### Want some support on the challenge?
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![Desktop view of the Pod request access landing page at 1440 × 960](./screenshot.jpg)
 
-## Where to find everything
+### Links
 
-Your task is to build out the project to the design file provided. You can download the Figma design file on the platform. You can download the design file on the platform. **Please be sure not to share them with anyone else.** The design download comes with a `README.md` file as well to help you get set up.
+- Solution URL: [Add solution URL here](https://your-solution-url.com)
+- Live Site URL: [jonghwascript.github.io/pod-request-access-landing-page](https://jonghwascript.github.io/pod-request-access-landing-page/)
+- Repository: [github.com/jonghwascript/pod-request-access-landing-page](https://github.com/jonghwascript/pod-request-access-landing-page)
 
-All the required assets for this project are in the `/assets` folder. The assets are already exported for the correct screen size and optimized. Some images are reusable at multiple screen sizes. So if you don't see an image in a specific folder, it will typically be in another folder for that page.
+## My process
 
-The design system in the design file will give you more information about the various colors, fonts, and styles used in this project.
+### Built with
 
-## Using AI coding assistants
+- Semantic HTML5 markup (`header`, `main`, `picture`, `form` with a visually hidden `label`)
+- CSS custom properties for colors, typography and spacing tokens
+- Flexbox
+- Mobile-first workflow with three breakpoints: mobile, tablet (`48em`) and desktop (`64em`)
+- CSS logical properties (`margin-inline-start`, `padding-block-start`, …)
+- BEM-style class names (`c-` for components, `u-` for utilities)
+- Responsive images with `<picture>` and `<source media>`
+- Vanilla JavaScript for form validation
+- No frameworks or build tools
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+### What I learned
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+**1. `position: absolute` is placed against the containing block, not the parent.**
+The background image first covered only the first screen, because no ancestor had a `position`, so it used the initial containing block (one viewport tall). Making `body` the containing block let the image and the dot pattern scroll with the content.
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+```css
+body {
+  position: relative;
+}
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+.c-picture {
+  position: absolute;
+  inset: 0;
+}
+```
 
-## Building your project
+**2. Margin collapsing can move `body` itself.**
+After `body` became the containing block, a gap appeared above the image. The header's top margin was escaping through `body`, so `body` started lower than the top of the page. Switching the header spacing from `margin` to `padding` fixed both the gap and an unexpected vertical scroll.
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+**3. `overflow: clip` vs `overflow: hidden`.**
+The dot pattern needs to be cut on the right but stay visible below the image. With `overflow-x: hidden`, the other axis's `visible` silently becomes `auto`. `clip` only cuts and doesn't create a scroll container, so the other axis stays visible.
 
-1. Separate the `starter-code` from the rest of this project and rename it to something meaningful for you. Initialize the codebase as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/). **⚠️ IMPORTANT ⚠️: There are already a couple of `.gitignore` files in this project. Please do not remove them or change the content of the files. If you create a brand new project, please use the `.gitignore` files provided in your new codebase. This is to avoid the accidental upload of the design files to GitHub. With these premium challenges, please be sure not to share the design files in your GitHub repo. Thanks!**
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+```css
+.c-picture {
+  overflow: visible;
+  overflow-x: clip;
+}
+```
 
-## Deploying your project
+I also learned that `clip` on an element only cuts its children, not the element itself. So instead of pushing the image box off-screen and clipping `body`, I kept the frame inside the viewport and let only the image overflow inside it.
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+**4. A reset rule can quietly win.**
+`img { max-width: 100%; }` from my reset capped the desktop image at its frame width, so `width: 960px` never applied. I first tried to "fix" the position, but the real cause was size. Checking the computed `width` in DevTools would have shown it right away.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+```css
+.c-picture__image {
+  width: 960px;
+  max-width: none;
+}
+```
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+**5. Reading the design's intent from Figma layers.**
+Figma's **Fill** image mode is CSS `object-fit: cover`, not `object-fit: fill`. The desktop layout is a 1120px box centered in a 1440px frame, so I kept that relationship in one variable and placed the header, content and image from it.
 
-## Create a custom `README.md`
+```css
+body {
+  --content-start: max(44px, calc((100% - 1120px) / 2));
+}
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+.c-main {
+  margin-inline-start: var(--content-start);
+}
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+.c-picture {
+  left: calc(var(--content-start) + 384px);
+}
+```
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+**6. Visual order is not reading order.**
+On tablet and desktop the form comes before the platform logos, so I used `order` on the banner. I checked that the HTML order still reads naturally and that keyboard focus order is not affected, because CSS only changes what you see.
 
-## Submitting your solution
+**7. Accessible form errors.**
+The error message is linked to the input with `aria-describedby`, announced with `aria-live`, and the invalid state is exposed with `aria-invalid`, which CSS also uses for the red outline.
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+```js
+function showError(message) {
+  errorMessage.textContent = message;
+  emailInput.setAttribute("aria-invalid", "true");
+}
+```
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+```css
+.c-form__email[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 2px var(--color-red);
+}
+```
 
-**⚠️ IMPORTANT ⚠️: With these premium challenges, please be sure not to upload the design files to GitHub when you're submitting to the platform and sharing it around. If you've created a brand new project, the easiest way to do that is to copy across the `.gitignore` provided in this starter project.**
+### Continued development
 
-## Sharing your solution
+- **Image crop on narrow desktops (1024–1200px):** the image frame gets narrower, so more of the right side is cut. I'd like to tune `object-position` for that range.
+- **Email validation:** I rely on the browser's `type="email"` check, which accepts addresses without a dot in the domain (e.g. `john@mail`). A stricter check could be added.
+- **CSS Grid for page layout:** I used `position: absolute` for the overlap between the content box and the image. I want to try the same overlap with Grid and compare.
+- **Testing earlier at in-between widths:** most issues I found were between the design's three frame sizes.
 
-There are multiple places you can share your solution:
+### Useful resources
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+- [MDN – Containing block](https://developer.mozilla.org/en-US/docs/Web/CSS/Containing_block) - Explained why my absolutely positioned image only covered the first screen.
+- [MDN – Mastering margin collapsing](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_model/Mastering_margin_collapsing) - Helped me understand the gap above the image.
+- [MDN – overflow](https://developer.mozilla.org/en-US/docs/Web/CSS/overflow) - The difference between `hidden` and `clip`, and how `body` overflow moves to the viewport.
+- [MDN – object-fit](https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit) - For matching the design's image crop.
+- [MDN – aria-invalid](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-invalid) and [aria-live](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-live) - For the form error states.
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+### AI Collaboration
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+I used **Claude Code** (in VS Code) throughout this project.
 
-## Got feedback for us?
+- **As a mentor:** with the challenge's `AGENTS.md`, it mostly explained concepts and gave hints instead of answers. For example, it explained why `inset: 0` covered only the first screen, and why my `::after` on an `<img>` didn't show up. Then I made the changes myself.
+- **Reading the design:** it read layer positions and colors from the Figma file and turned them into exact numbers I could compare against.
+- **Implementation:** for some later parts I asked it to write the code directly, including the desktop image fix, the form hover/focus/error states with `index.js`, and reordering the CSS to match the HTML.
+- **Verification:** it measured the page in Chrome at several widths, and compared the layout before and after the CSS reorder to confirm nothing changed.
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+What worked well: asking "why" before fixing, and checking numbers against the design instead of guessing. What didn't: a couple of suggestions were based on rounded Figma values and needed a visual check. My own side-by-side comparison caught a mismatch that the numbers alone missed.
 
-**Have fun building!** 🚀
+## Author
+
+- GitHub - [@jonghwascript](https://github.com/jonghwascript)
+- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
+
+## Acknowledgments
+
+Thanks to [Frontend Mentor](https://www.frontendmentor.io) for the challenge and the design files.
