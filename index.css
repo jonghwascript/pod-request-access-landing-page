@@ -345,8 +345,14 @@ body {
 @media (min-width: 48em) {
   .c-header {
     width: min(100%, 264px);
-    padding-inline-end: 0;
     padding-block-start: 0;
+  }
+
+  /* 시안 태블릿: main이 왼쪽에서 44px. 남색 상자와 글자의 왼쪽 끝이 같다 */
+  .c-header,
+  .c-main {
+    margin-inline-start: 44px;
+    padding-inline: 0;
   }
 
   .c-header__wrapper {
@@ -473,10 +479,10 @@ body {
   }
 
   /* 시안의 1120px 상자(main)를 화면 가운데에 둔 것과 같은 왼쪽 위치.
-     1440 화면에서 (1440 - 1120) / 2 = 160px, 좁은 화면에서는 최소 36px */
+     1440 화면에서 (1440 - 1120) / 2 = 160px, 좁은 화면에서는 태블릿과 같은 최소 44px */
   .c-header,
   .c-main {
-    margin-inline-start: max(36px, calc((100% - 1120px) / 2));
+    margin-inline-start: max(44px, calc((100% - 1120px) / 2));
     padding-inline: 0;
   }
 
