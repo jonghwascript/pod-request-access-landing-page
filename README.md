@@ -35,7 +35,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [Add solution URL here](https://your-solution-url.com)
+- Challenge URL: [Pod request access landing page on Frontend Mentor](https://www.frontendmentor.io/challenges/pod-request-access-landing-page-eyTmdkLSG)
 - Live Site URL: [jonghwascript.github.io/pod-request-access-landing-page](https://jonghwascript.github.io/pod-request-access-landing-page/)
 - Repository: [github.com/jonghwascript/pod-request-access-landing-page](https://github.com/jonghwascript/pod-request-access-landing-page)
 
