@@ -474,15 +474,18 @@ body {
   /* 페이지는 최대 1440px(시안 너비), 화면 오른쪽에 붙임.
      넓은 화면에서도 사진은 화면 끝에, 내용과 사진 간격은 시안 그대로 */
   body {
+    /* 내용 시작점: 시안의 1120px 상자(main)를 가운데에 둔 것과 같은 왼쪽 위치.
+       1440 화면에서 (1440 - 1120) / 2 = 160px, 좁은 화면에서는 태블릿과 같은 최소 44px.
+       100%는 이 변수를 쓰는 요소의 기준 상자(body) 너비로 계산된다 */
+    --content-start: max(44px, calc((100% - 1120px) / 2));
+
     max-width: 1440px;
     margin-inline-start: auto;
   }
 
-  /* 시안의 1120px 상자(main)를 화면 가운데에 둔 것과 같은 왼쪽 위치.
-     1440 화면에서 (1440 - 1120) / 2 = 160px, 좁은 화면에서는 태블릿과 같은 최소 44px */
   .c-header,
   .c-main {
-    margin-inline-start: max(44px, calc((100% - 1120px) / 2));
+    margin-inline-start: var(--content-start);
     padding-inline: 0;
   }
 
@@ -495,10 +498,11 @@ body {
     min-height: 494px; /* 시안: 사진 아래 끝(807) - 상자 위쪽(313) */
   }
 
+  /* 사진은 내용 시작점에서 384px 오른쪽(시안 160 + 384 = 544)부터 화면 끝까지.
+     화면이 좁아져도 로고와 겹치지 않고, 1440에서는 너비 896 */
   .c-picture {
-    width: 896px;
     top: 153px;
-    right: 0;
+    left: calc(var(--content-start) + 384px);
   }
 
   .c-picture__image {
