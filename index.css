@@ -1,6 +1,8 @@
 :root {
   /* Colors */
   --color-green: hsl(157, 74%, 62%);
+  /* 시안 Hover 버튼 색(#aaf3d7) = green과 white를 반씩 섞은 색 */
+  --color-green-hover: color-mix(in srgb, var(--color-green), var(--color-white));
   --color-red: hsl(0, 96%, 61%);
   --color-white: hsl(0, 0%, 100%);
   --color-blue-300: hsl(225, 40%, 83%);
@@ -262,7 +264,6 @@ body {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 8px;
 }
 
 .c-form__email,
@@ -275,22 +276,70 @@ body {
 
 .c-form__email {
   padding-inline-start: 32px;
+  font: inherit;
+  font-size: var(--font-size-preset-3);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-preset-3);
+  color: var(--color-white);
   background-color: var(--color-blue-900);
+  caret-color: var(--color-green);
 }
 
 .c-form__email::placeholder {
   color: var(--color-white);
-  font-size: var(--font-size-preset-3);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-preset-3);
+}
+
+/* Focus: 키보드로 이동했을 때 어디에 있는지 보이게 */
+.c-form__email:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 2px;
+}
+
+/* Error: 테두리 두께만큼 상자가 커지지 않도록 안쪽 그림자로 그림 */
+.c-form__email[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 2px var(--color-red);
 }
 
 .c-form__request {
+  margin-block-start: var(--spacing-100);
   font-size: var(--font-size-preset-3);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-preset-3);
   color: var(--color-blue-950);
   background-color: var(--color-green);
+  transition: background-color 0.2s;
+}
+
+/* Hover, Active: 시안의 밝은 초록 */
+.c-form__request:hover,
+.c-form__request:active {
+  background-color: var(--color-green-hover);
+}
+
+.c-form__request:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 2px;
+}
+
+/* 에러 메시지: 모바일 시안에서는 버튼 아래 가운데 */
+.c-form__error {
+  order: 1;
+  font-size: 0.75rem; /* 12px */
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  color: var(--color-red);
+  text-align: center;
+}
+
+/* 메시지가 있을 때만 간격을 줘서, 평소에는 빈 자리가 생기지 않게 */
+.c-form__error:not(:empty) {
+  margin-block-start: var(--spacing-100);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-form__request {
+    transition: none;
+  }
 }
 
 @media (min-width: 48em) {
@@ -344,7 +393,6 @@ body {
   .c-form {
     width: 448px;
     position: relative;
-    gap: 0;
   }
 
   .c-form__email {
@@ -352,13 +400,20 @@ body {
     height: 52px;
   }
 
+  /* 에러 메시지가 생겨 폼 높이가 늘어나도 버튼이 움직이지 않게
+     top: 50% 대신 시안 값(위에서 4px)으로 고정 */
   .c-form__request {
     position: absolute;
     width: 172px;
     height: 44px;
-    top: 50%;
+    top: 4px;
     right: 4px;
-    transform: translateY(-50%);
+    margin-block-start: 0;
+  }
+
+  .c-form__error {
+    padding-inline-start: 32px;
+    text-align: left;
   }
 
   .c-banner__icon--spotify {
