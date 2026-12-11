@@ -159,7 +159,7 @@ What worked well: asking "why" before fixing, and checking numbers against the d
 ## Author
 
 - GitHub - [@jonghwascript](https://github.com/jonghwascript)
-- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
+- Frontend Mentor - [@jonghwascript](https://www.frontendmentor.io/profile/jonghwascript)
 
 ## Acknowledgments
 
