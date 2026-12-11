@@ -93,6 +93,7 @@ button {
   border-width: 0;
 }
 
+/* ===== 모바일 (기본) ===== */
 body {
   min-height: 100vh;
   font-family: var(--font-family);
@@ -100,12 +101,32 @@ body {
   position: relative;
 }
 
+/* --- header --- */
+.c-header {
+  width: min(100%, 375px);
+  padding-block-start: 36px;
+  padding-inline: 36px;
+  margin-inline: auto;
+}
+
+.c-header__wrapper {
+  padding-block-start: 110.5px;
+}
+
+.c-header__logo {
+  margin-inline: auto;
+}
+
+/* --- main --- */
 .c-main {
   display: flex;
   flex-direction: column;
   gap: 40px;
+  margin-block-start: var(--spacing-700);
+  padding-inline: 36px;
 }
 
+/* --- main > picture --- */
 .c-picture {
   position: absolute;
   inset: 0;
@@ -121,25 +142,7 @@ body {
   background-color: var(--color-white);
 }
 
-.c-header {
-  width: min(100%, 375px);
-  padding-block-start: 36px;
-  padding-inline: 36px;
-}
-
-.c-header__wrapper {
-  padding-block-start: 110.5px;
-}
-
-.c-header__logo {
-  margin-inline: auto;
-}
-
-.c-main {
-  margin-block-start: var(--spacing-700);
-  padding-inline: 36px;
-}
-
+/* --- main > text --- */
 .c-main__text {
   display: flex;
   flex-direction: column;
@@ -168,6 +171,7 @@ body {
   text-align: center;
 }
 
+/* --- main > banner --- */
 /* 창문: 영역 밖으로 나간 로고를 숨기고, 양 끝을 부드럽게 흐리게 */
 .c-banner {
   --banner-gap: 17.74px;
@@ -210,6 +214,26 @@ body {
   flex-shrink: 0;
 }
 
+.c-banner__icon--spotify {
+  width: 56px;
+  height: auto;
+}
+
+.c-banner__icon--apple {
+  width: 45px;
+  height: auto;
+}
+
+.c-banner__icon--google {
+  width: 73px;
+  height: auto;
+}
+
+.c-banner__icon--pocket {
+  width: 76px;
+  height: auto;
+}
+
 /* 정확히 한 세트(전체의 절반)만큼 이동한 뒤 처음으로 돌아감 */
 @keyframes c-banner-scroll {
   to {
@@ -240,26 +264,7 @@ body {
   }
 }
 
-.c-banner__icon--spotify {
-  width: 56px;
-  height: auto;
-}
-
-.c-banner__icon--apple {
-  width: 45px;
-  height: auto;
-}
-
-.c-banner__icon--google {
-  width: 73px;
-  height: auto;
-}
-
-.c-banner__icon--pocket {
-  width: 76px;
-  height: auto;
-}
-
+/* --- main > form --- */
 .c-form {
   width: 100%;
   display: flex;
@@ -300,6 +305,21 @@ body {
   box-shadow: inset 0 0 0 2px var(--color-red);
 }
 
+/* 에러 메시지: 모바일 시안에서는 버튼 아래 가운데 */
+.c-form__error {
+  order: 1;
+  font-size: 0.75rem; /* 12px */
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  color: var(--color-red);
+  text-align: center;
+}
+
+/* 메시지가 있을 때만 간격을 줘서, 평소에는 빈 자리가 생기지 않게 */
+.c-form__error:not(:empty) {
+  margin-block-start: var(--spacing-100);
+}
+
 .c-form__request {
   margin-block-start: var(--spacing-100);
   font-size: var(--font-size-preset-3);
@@ -321,28 +341,15 @@ body {
   outline-offset: 2px;
 }
 
-/* 에러 메시지: 모바일 시안에서는 버튼 아래 가운데 */
-.c-form__error {
-  order: 1;
-  font-size: 0.75rem; /* 12px */
-  font-weight: var(--font-weight-bold);
-  line-height: 1.2;
-  color: var(--color-red);
-  text-align: center;
-}
-
-/* 메시지가 있을 때만 간격을 줘서, 평소에는 빈 자리가 생기지 않게 */
-.c-form__error:not(:empty) {
-  margin-block-start: var(--spacing-100);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .c-form__request {
     transition: none;
   }
 }
 
+/* ===== 태블릿 ===== */
 @media (min-width: 48em) {
+  /* --- header --- */
   .c-header {
     width: min(100%, 264px);
     padding-block-start: 0;
@@ -363,6 +370,7 @@ body {
     margin-inline: 0;
   }
 
+  /* --- main --- */
   .c-main {
     width: min(100%, 592px);
     min-height: 552px; /* 시안: 사진 아래 끝(868) - 상자 위쪽(316) */
@@ -371,77 +379,7 @@ body {
     background-color: var(--color-blue-950);
   }
 
-  .c-main__title,
-  .c-main__description {
-    text-align: left;
-  }
-
-  .c-main__text {
-    gap: var(--spacing-300);
-  }
-
-  .c-main__title {
-    font-size: var(--font-size-preset-1);
-  }
-
-  .c-main__description {
-    max-width: 448px;
-    font-size: var(--font-size-preset-2);
-  }
-
-  .c-banner {
-    width: 548px;
-    height: 53px;
-    padding-block-start: 24px;
-    order: 1;
-  }
-
-  .c-form {
-    width: 448px;
-    position: relative;
-  }
-
-  .c-form__email {
-    width: 448px;
-    height: 52px;
-  }
-
-  /* 에러 메시지가 생겨 폼 높이가 늘어나도 버튼이 움직이지 않게
-     top: 50% 대신 시안 값(위에서 4px)으로 고정 */
-  .c-form__request {
-    position: absolute;
-    width: 172px;
-    height: 44px;
-    top: 4px;
-    right: 4px;
-    margin-block-start: 0;
-  }
-
-  .c-form__error {
-    padding-inline-start: 32px;
-    text-align: left;
-  }
-
-  .c-banner__icon--spotify {
-    width: 96px;
-    height: auto;
-  }
-
-  .c-banner__icon--apple {
-    width: 78px;
-    height: auto;
-  }
-
-  .c-banner__icon--google {
-    width: 125px;
-    height: auto;
-  }
-
-  .c-banner__icon--pocket {
-    width: 129px;
-    height: auto;
-  }
-
+  /* --- main > picture --- */
   .c-picture {
     inset: initial;
     top: 0;
@@ -468,8 +406,83 @@ body {
     background: url(./assets/desktop/bg-pattern-dots.svg);
     background-size: 232px auto;
   }
+
+  /* --- main > text --- */
+  .c-main__text {
+    gap: var(--spacing-300);
+  }
+
+  .c-main__title,
+  .c-main__description {
+    text-align: left;
+  }
+
+  .c-main__title {
+    font-size: var(--font-size-preset-1);
+  }
+
+  .c-main__description {
+    max-width: 448px;
+    font-size: var(--font-size-preset-2);
+  }
+
+  /* --- main > banner --- */
+  .c-banner {
+    width: 548px;
+    height: 53px;
+    padding-block-start: 24px;
+    order: 1;
+  }
+
+  .c-banner__icon--spotify {
+    width: 96px;
+    height: auto;
+  }
+
+  .c-banner__icon--apple {
+    width: 78px;
+    height: auto;
+  }
+
+  .c-banner__icon--google {
+    width: 125px;
+    height: auto;
+  }
+
+  .c-banner__icon--pocket {
+    width: 129px;
+    height: auto;
+  }
+
+  /* --- main > form --- */
+  .c-form {
+    width: 448px;
+    position: relative;
+  }
+
+  .c-form__email {
+    width: 448px;
+    height: 52px;
+  }
+
+  .c-form__error {
+    padding-inline-start: 32px;
+    text-align: left;
+  }
+
+  /* 에러 메시지가 생겨 폼 높이가 늘어나도 버튼이 움직이지 않게
+     top: 50% 대신 시안 값(위에서 4px)으로 고정 */
+  .c-form__request {
+    position: absolute;
+    width: 172px;
+    height: 44px;
+    top: 4px;
+    right: 4px;
+    margin-block-start: 0;
+  }
 }
 
+/* ===== 데스크톱 ===== */
 @media (min-width: 64em) {
   /* 페이지는 최대 1440px(시안 너비), 화면 오른쪽에 붙임.
      넓은 화면에서도 사진은 화면 끝에, 내용과 사진 간격은 시안 그대로 */
@@ -483,6 +496,7 @@ body {
     margin-inline-start: auto;
   }
 
+  /* --- header --- */
   .c-header,
   .c-main {
     margin-inline-start: var(--content-start);
@@ -493,11 +507,13 @@ body {
     padding-block-start: 153px;
   }
 
+  /* --- main --- */
   .c-main {
     width: min(100%, 736px);
     min-height: 494px; /* 시안: 사진 아래 끝(807) - 상자 위쪽(313) */
   }
 
+  /* --- main > picture --- */
   /* 사진은 내용 시작점에서 384px 오른쪽(시안 160 + 384 = 544)부터 화면 끝까지.
      화면이 좁아져도 로고와 겹치지 않고, 1440에서는 너비 896 */
   .c-picture {
