@@ -93,6 +93,7 @@ body {
   min-height: 100vh;
   font-family: var(--font-family);
   background-color: var(--color-blue-950);
+  position: relative;
 }
 
 .c-main {
@@ -102,7 +103,7 @@ body {
 }
 
 .c-picture {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
@@ -118,12 +119,12 @@ body {
 
 .c-header {
   width: min(100%, 375px);
-  margin-block-start: 36px;
+  padding-block-start: 36px;
   padding-inline: 36px;
 }
 
 .c-header__wrapper {
-  margin-block-start: 110.5px;
+  padding-block-start: 110.5px;
 }
 
 .c-header__logo {
@@ -294,11 +295,11 @@ body {
   .c-header {
     width: min(100%, 264px);
     padding-inline-end: 0;
-    margin-block-start: 0;
+    padding-block-start: 0;
   }
 
   .c-header__wrapper {
-    margin-block-start: 156px;
+    padding-block-start: 156px;
   }
 
   .c-header__logo {
@@ -380,6 +381,8 @@ body {
     inset: initial;
     top: 0;
     right: 0;
+    overflow: visible;
+    overflow-x: clip;
   }
 
   .c-picture__image {
@@ -388,5 +391,16 @@ body {
     object-fit: cover;
     object-position: left;
     opacity: 1;
+  }
+
+  .c-picture::after{
+    content: '';
+    position: absolute;
+    bottom: -52px;
+    right: -128px;
+    width: 232px;
+    height: 104px;
+    background: url(./assets/desktop/bg-pattern-dots.svg);
+    background-size: 232px auto; 
   }
 }
