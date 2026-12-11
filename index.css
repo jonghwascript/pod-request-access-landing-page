@@ -15,9 +15,11 @@
 
   /* Typography - text presets */
   --font-size-preset-1: 3rem; /* 48px */
+  --font-size-preset-1-mobile: 2rem; /* 32px */
   --line-height-preset-1: 1.2;
 
   --font-size-preset-2: 1.125rem; /* 18px */
+  --font-size-preset-2-mobile: 0.875rem; /* 14px */
   --line-height-preset-2: 1.5;
 
   --font-size-preset-3: 0.875rem; /* 14px */
@@ -143,7 +145,7 @@ body {
 }
 
 .c-main__title {
-  font-size: 32px;
+  font-size: var(--font-size-preset-1-mobile);
   font-weight: var(--font-weight-light);
   line-height: var(--line-height-preset-1);
   color: var(--color-green);
@@ -157,9 +159,9 @@ body {
 }
 
 .c-main__description {
-  font-size: 14px;
+  font-size: var(--font-size-preset-2-mobile);
   font-weight: var(--font-weight-light);
-  line-height: 1.5;
+  line-height: var(--line-height-preset-2);
   color: var(--color-blue-300);
   text-align: center;
 }
@@ -278,15 +280,15 @@ body {
 
 .c-form__email::placeholder {
   color: var(--color-white);
-  font-size: 14px;
+  font-size: var(--font-size-preset-3);
   font-weight: var(--font-weight-bold);
-  line-height: 2;
+  line-height: var(--line-height-preset-3);
 }
 
 .c-form__request {
-  font-size: 14px;
+  font-size: var(--font-size-preset-3);
   font-weight: var(--font-weight-bold);
-  line-height: 2;
+  line-height: var(--line-height-preset-3);
   color: var(--color-blue-950);
   background-color: var(--color-green);
 }
@@ -308,6 +310,7 @@ body {
 
   .c-main {
     width: min(100%, 592px);
+    min-height: 552px; /* 시안: 사진 아래 끝(868) - 상자 위쪽(316) */
     margin-block-start: 104px;
     padding-block-start: 88px;
     background-color: var(--color-blue-950);
@@ -319,15 +322,16 @@ body {
   }
 
   .c-main__text {
-    gap: var(--spacing-400);
+    gap: var(--spacing-300);
   }
 
   .c-main__title {
-    font-size: 48px;
+    font-size: var(--font-size-preset-1);
   }
 
   .c-main__description {
-    font-size: 18px;
+    max-width: 448px;
+    font-size: var(--font-size-preset-2);
   }
 
   .c-banner {
@@ -393,14 +397,56 @@ body {
     opacity: 1;
   }
 
-  .c-picture::after{
-    content: '';
+  .c-picture::after {
+    content: "";
     position: absolute;
     bottom: -52px;
     right: -128px;
     width: 232px;
     height: 104px;
     background: url(./assets/desktop/bg-pattern-dots.svg);
-    background-size: 232px auto; 
+    background-size: 232px auto;
+  }
+}
+
+@media (min-width: 64em) {
+  /* 페이지는 최대 1440px(시안 너비), 화면 오른쪽에 붙임.
+     넓은 화면에서도 사진은 화면 끝에, 내용과 사진 간격은 시안 그대로 */
+  body {
+    max-width: 1440px;
+    margin-inline-start: auto;
+  }
+
+  /* 시안의 1120px 상자(main)를 화면 가운데에 둔 것과 같은 왼쪽 위치.
+     1440 화면에서 (1440 - 1120) / 2 = 160px, 좁은 화면에서는 최소 36px */
+  .c-header,
+  .c-main {
+    margin-inline-start: max(36px, calc((100% - 1120px) / 2));
+    padding-inline: 0;
+  }
+
+  .c-header__wrapper {
+    padding-block-start: 153px;
+  }
+
+  .c-main {
+    width: min(100%, 736px);
+    min-height: 494px; /* 시안: 사진 아래 끝(807) - 상자 위쪽(313) */
+  }
+
+  .c-picture {
+    width: 896px;
+    top: 153px;
+    right: 0;
+  }
+
+  .c-picture__image {
+    width: 960px;
+    max-width: none;
+    height: 654px;
+  }
+
+  .c-picture::after {
+    right: 0;
   }
 }
