@@ -264,7 +264,6 @@ body {
 
 /* --- main > form --- */
 .c-form {
-  width: 100%;
   display: flex;
   flex-direction: column;
 }
@@ -379,8 +378,8 @@ body {
     inset: initial;
     top: 0;
     right: 0;
-    overflow: visible;
     overflow-x: clip;
+    overflow-y: visible;
   }
 
   .c-picture__image {
@@ -399,7 +398,6 @@ body {
     width: 232px;
     height: 104px;
     background: url(./assets/desktop/bg-pattern-dots.svg);
-    background-size: 232px auto;
   }
 
   /* --- main > text --- */
