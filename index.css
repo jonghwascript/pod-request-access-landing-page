@@ -347,7 +347,7 @@ body {
 }
 
 /* ===== 태블릿 ===== */
-@media (min-width: 48em) {
+@media (width >= 48em) {
   /* --- header --- */
   .c-header {
     width: min(100%, 264px);
@@ -482,7 +482,7 @@ body {
 }
 
 /* ===== 데스크톱 ===== */
-@media (min-width: 64em) {
+@media (width >= 64em) {
   /* 페이지는 최대 1440px(시안 너비), 화면 가운데에 둠.
      1440보다 넓은 화면에서는 1440 레이아웃 전체가 시안 그대로 가운데에 놓인다 */
   body {
